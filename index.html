@@ -99,14 +99,14 @@ nav div{max-width:1080px;margin:0 auto;display:flex;justify-content:space-betwee
 
 <div id="done"><div class="card">
 <h2>Data tersimpan</h2>
-<p class="sub">Baris baru sudah masuk ke Google Sheet.</p>
+<p class="sub">Data sudah dikirim. Cek tab Data UMKM di Google Sheet dan cari ID di bawah.</p>
 <div class="id" id="doneId"></div><br>
 <button class="btn blue" id="again" type="button">Input UMKM berikutnya</button>
 </div></div>
 
 <script>
 /* ====== KONFIGURASI: isi dengan URL Web App dari Apps Script (lihat petunjuk) ====== */
-const CONFIG = { SCRIPT_URL: 'https://script.google.com/macros/s/AKfycbxZ71m1ka-lXBLPrCVcbdff0Hy-Yh2kLXzfI0P-13BhMuUdEpV8HCCAzUhyax5DiSkE4Q/exec', TOKEN: 'dkvbinus2026' };
+const CONFIG = { SCRIPT_URL: 'PASTE_URL_WEB_APP_DI_SINI', TOKEN: 'ganti-kata-rahasia' };
 
 const $ = s => document.querySelector(s);
 const form = $('#f');
@@ -273,19 +273,19 @@ async function send() {
   const btn = $('#next');
   btn.disabled = true; btn.textContent = 'Mengirim…';
   try {
-    const r = await fetch(CONFIG.SCRIPT_URL, {
+    // mode no-cors: browser tidak membaca balasan, jadi tidak diblokir CORS
+    await fetch(CONFIG.SCRIPT_URL, {
       method: 'POST',
+      mode: 'no-cors',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
       body: JSON.stringify({ ...p, _token: CONFIG.TOKEN })
     });
-    const j = await r.json();
-    if (!j.ok) throw new Error(j.error || 'gagal');
     try { localStorage.removeItem(KEY); } catch (e) {}
     $('#doneId').textContent = p.ID;
     $('#done').classList.add('show');
   } catch (e) {
     backup(p);
-    toast('Belum masuk ke Sheet. Data diunduh sebagai cadangan (JSON).');
+    toast('Gagal terkirim (' + e.message + '). Data diunduh sebagai cadangan.');
   } finally {
     btn.disabled = false; render();
   }

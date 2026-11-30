@@ -143,14 +143,18 @@ const INTERVIEW = [
   ['Business Goal', 'Apa target pengembangan bisnis dalam 1–3 tahun ke depan?', 'Apakah ada rencana masuk ke kanal penjualan atau segmen baru?'],
   ['Technical', 'Apa batasan ukuran, material, biaya, penyimpanan, dan proses produksi?', 'Apakah ada supplier, mesin, atau spesifikasi yang harus diikuti?'],
   ['Expectation', 'Apa perubahan paling penting yang diharapkan dari kemasan baru?', 'Bagaimana owner akan menilai bahwa desain ini berhasil?'],
-  ['Kebutuhan Desain Lain', 'Apakah ada desain lain yang dibutuhkan selain kemasan?', 'Desain apa yang paling mendesak, dan akan dipakai di media atau kanal apa?']
+  ['Kebutuhan Desain Lain', 'Apakah ada desain lain yang dibutuhkan selain kemasan?', 'Desain apa yang paling mendesak, dan akan dipakai di media atau kanal apa?'],
+  ['Pesaing', 'Siapa pesaing utama menurut Anda, dan mengapa pelanggan memilih mereka?', 'Apakah ada merek pesaing yang visualnya Anda kagumi?'],
+  ['Positioning', 'Jika pelanggan hanya bisa mengingat satu hal tentang produk Anda, apa itu?', 'Kata apa yang ingin Anda kaitkan dengan brand ini?'],
+  ['Yang Harus Dipertahankan', 'Apa yang tidak boleh hilang dari brand saat ini, dan apa yang boleh berubah?', 'Mengapa bagian itu penting bagi Anda dan pelanggan?'],
+  ['Referensi Visual', 'Kemasan atau brand mana yang Anda suka, dan mana yang tidak Anda suka?', 'Apa alasan di balik pilihan Anda?']
 ];
 
 /* ====== HELPER ====== */
 const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
 
 function fld(name, t = 'text', o = {}) {
-  const n = esc(name), req = o.opt ? '' : ' required', ph = ' placeholder="Belum diketahui"';
+  const n = esc(name), req = o.opt ? '' : ' required', ph = ' placeholder="Silahkan diisi"';
   let input;
   if (t === 'select') input = `<select name="${n}"${req}><option value="">Pilih</option>${o.opts.map(v => `<option>${esc(v)}</option>`).join('')}</select>`;
   else if (t === 'area') input = `<textarea name="${n}"${ph}${req}></textarea>`;
@@ -184,7 +188,7 @@ INTERVIEW.map(([c, q, f]) => {
 
 $('#s3').innerHTML = `<div class="card"><h2>Catatan & kirim</h2>
 <p class="sub">Cek lagi semua data sebelum membuat PDF. Draft tersimpan otomatis di browser ini.</p>
-<div class="stack">${fld('Kendala / keterbatasan data', 'area')}${fld('Catatan tambahan', 'area', { opt: 1 })}${fld('Nama pengisi', 'text')}${fld('Tanggal wawancara', 'date')}</div></div>`;
+<div class="stack">${fld('Kendala / keterbatasan data', 'area')}${fld('Data pendukung (penjualan, ulasan, atau survei)', 'area')}${fld('Catatan tambahan', 'area', { opt: 1 })}${fld('Nama pengisi', 'text')}${fld('Tanggal wawancara', 'date')}</div></div>`;
 
 /* ====== NAVIGASI ====== */
 let cur = 0;
@@ -323,7 +327,7 @@ function makePDF() {
   });
   y += 4;
   bar('4. Catatan & kirim', C[3]);
-  ['Kendala / keterbatasan data', 'Catatan tambahan', 'Nama pengisi', 'Tanggal wawancara'].forEach(k => field(k, d[k]));
+  ['Kendala / keterbatasan data', 'Data pendukung (penjualan, ulasan, atau survei)', 'Catatan tambahan', 'Nama pengisi', 'Tanggal wawancara'].forEach(k => field(k, d[k]));
 
   const n = doc.getNumberOfPages();
   for (let i = 1; i <= n; i++) {
